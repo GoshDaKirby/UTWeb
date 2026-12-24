@@ -7890,6 +7890,16 @@
         5,
         6
       ]
+    },
+    "spr_stagelight_bad": {
+      "spr_stagelight_bad_0": [
+        19,
+        0
+      ],
+      "spr_stagelight_bad_1": [
+        19,
+        0
+      ]
     }
   },
   "frameOffsetsNote": "Hand-checked frame positions where the automatic trim recovery guesses wrong. Grillby behind the counter is lined up with his walking sprite so he stands behind the bar.",
@@ -7968,7 +7978,13 @@
     "2": "snd_speedup",
     "4": "snd_dogsalad",
     "5": "snd_dogresidue",
-    "6": "snd_catsalad"
+    "6": "snd_catsalad",
+    "165": "mus_sfx_a_swordappear",
+    "173": "mus_sfx_rainbowbeam_hold",
+    "174": "mus_sfx_hypergoner_charge",
+    "175": "mus_sfx_hypergoner_laugh",
+    "298": "mus_mettaton_pretransform",
+    "382": "mus_woofenstein_loop"
   },
   "soundIndexFixesNote": "Sound numbers the index table had guessed. Taken from scr_getmusindex, which pairs every music file path with its sound number.",
   "roomViews": {

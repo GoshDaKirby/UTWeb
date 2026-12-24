@@ -1,23 +1,43 @@
-# UNDERTALE web rebuild
+# UNDERTALE web rebuild (local use only)
 
-A from-scratch HTML + JavaScript rebuild of the decompiled GameMaker project of UNDERTALE
+A from-scratch HTML + JavaScript rebuild of the decompiled GameMaker project you supplied
 (`undertale-master`). The original game logic (about 5,800 object events plus 170 scripts) is
 translated from GML into JavaScript and runs on a small GameMaker-compatible engine written
 for the browser. No plugins, no server, no build step needed to play.
 
----
-## How to run it via GitHub Pages **(works with mobile devices!)**
-1. **Go to:** [goshdakirby.github.io/UTWeb](goshdakirby.github.io/UTWeb)
-2. **That's it!**
+This folder does not contain the game's art, sound or text data. It reads them from your own
+copy of `undertale-master` at runtime. Keep it on your machine; don't publish it.
 
-## How to run it locally
+---
+
+## How to run it
 
 1. **Unzip** `UndertaleWeb.zip` somewhere, for example your Desktop. You get a folder called
    `UndertaleWeb` containing `index.html`, `engine`, `data`, `tools` and this README.
-2. **Double-click `index.html`.** It opens in your default browser. Wait for "Loading
+2. **Add the game files.** Unzip the `undertale-master.zip` you gave me and put the
+   `undertale-master` folder *inside* `UndertaleWeb`, right next to `index.html`:
+
+   ```
+   UndertaleWeb/
+     index.html
+     README.md
+     engine/
+     data/
+     tools/
+     undertale-master/      <- your folder goes here
+       background/
+       fonts/
+       sound/
+       sprites/
+       ...
+   ```
+
+   The folder name must be exactly `undertale-master`, and `sprites`, `sound` and friends
+   must be directly inside it (not inside a second `undertale-master` folder).
+3. **Double-click `index.html`.** It opens in your default browser. Wait for "Loading
    graphics..." to finish, then click or press any key to start.
 
-That's it. Most web-browsers all work straight from the file.
+That's it. Chrome, Edge and Firefox all work straight from the file.
 
 ### If double-clicking doesn't work
 
@@ -75,6 +95,12 @@ The game's save files (`file0`, `file8`, `file9`, `undertale.ini`, etc.) are wri
 browser's local storage, under keys starting with `undertale_web:`. They survive closing the
 browser. They are per browser, so Chrome and Firefox keep separate saves. To wipe everything,
 use the game's own Reset option, or clear site data for the page in your browser settings.
+
+To move a save to another browser or device, or keep a backup, use the **Export save** and
+**Import save** buttons on the start screen (before the game launches). Export downloads every
+save file as one `undertale_save_<date>.json`; Import replaces the save data in this browser with
+the contents of such a file (it asks first if there is save data already). After importing, start
+the game as usual and it continues from the imported save.
 
 ## Optional URL switches
 
@@ -150,6 +176,8 @@ Add these after `index.html` in the address bar (for example
   froze on a stray elevator panel), the bodies of Snowdrake, Doggo, the Royal Guards, Gyftrot,
   Shyren, the Dogi and other monsters, Frisk's umbrella, shadow, wet and burnt walk sprites,
   Napstablook's and Temmie's overworld sprites, and Papyrus's heads on the date.
+  Mettaton's quiz show poses (he jumped into his dress or vanished between lines) and his quiz
+  battle body, which also showed a second frozen copy and arms that did not reach the body.
 - **Sprite index table corrected for bare numbers.** About 230 sprite numbers that the code uses
   without a name are now pinned to the right sprite in the index table itself, so every use
   agrees (including comparisons). This restores Papyrus's and Sans's bones (they showed as small
@@ -157,7 +185,7 @@ Add these after `index.html` in the address bar (for example
   the igloo roofs in Snowdin, the fog before the Papyrus fight (it showed an umbrella bucket
   pattern), Undyne's house and date props, Mettaton EX's legs and arms, Grillby's counter,
   the water cooler, Muffet's spiders and more. Also Sans's and Frisk's food at Grillby's (they
-  showed as two extra copies of Sans), Ice Cap's and Jerry's hurt pictures and Vulkin's faces.
+  showed as two extra copies of Sans), Ice Cap's and Jerry's hurt pictures and Vulkin's faces (including the happy, heart eyed and sad ones it switches to when you act, which were drawn as its cloud bullet).
   The water reflections in Waterfall's puddles (Frisk, Frisk with the umbrella and Monster Kid
   showed random marker letters or the wrong direction) are also back.
 - **Sound index table corrected.** Many sounds are referenced only by number, and the table
@@ -172,6 +200,55 @@ Add these after `index.html` in the address bar (for example
   empty borders. Where a room places the whole picture as a tile, the real size is known and the
   picture is put back in place; this is what made the crystal rocks at the edges of the Waterfall
   castle view cover the path with a black block.
+  Papyrus's kitchen floor and walls are given their exact spot by hand (extra.json
+  backgroundPads), since no tile in that room reveals it; it used to sit as a thin strip in the
+  top left corner of the living room.
+- **Papyrus flickering between facings.** His standing side sprites were exported 15 pixels wide
+  while the up and down ones are 25, so his centre moved each time he turned. Standing diagonally
+  from Frisk, turning flipped which direction looked closer, and he switched every frame. The four
+  standing sprites now share one 26 by 43 canvas (extra.json spriteSizes and frameOffsets).
+- **Hotland shooting puzzles.** A black box checks the cell it is moving into for another black
+  box or a white box, but the white box was written as a bare object number that had been
+  matched to obj_papyrusbody, so black boxes slid straight over white ones. Now obj_whitebox_o.
+- **Sugar in the cooking show.** The sugar bag picture sits at the top of a 47 pixel tall canvas
+  like the egg carton and milk, but frame placement had guessed the bottom, so it showed on the
+  floor in front of the counter. Pinned with frameOffsets.
+- **Draw events filed as Outside Room.** For a group of objects the decompiler wrote the Draw event
+  as an Outside Room event (extra.json eventRenames moves them back). Outside Room only fires
+  while an object is off screen, so this code never ran or stopped running: Pyrope's Heat Up
+  shimmer froze the battle box on the menu, the lyrics in Mettaton's opera never appeared, and the
+  Hotland lava waver, the shop glow, Flowey's background pulse and a few battle generators were
+  affected too. The trigger objects among them (Undyne's first encounter, the opera, the
+  Underground exit) no longer need to be hidden by hand, since a Draw event replaces their editor
+  sprite.
+- **Elevator doors.** The sliding door halves were drawn with sprite 1849, which had been matched
+  to an old bullet (the two white circles), so every elevator looked open while it was shut; it
+  is spr_elevatordoor, and 1851 (the vines over the blocked elevator) is spr_elevatordoor_vines.
+  The dark inside of the elevator is also put back inside the frame instead of off to the right.
+- **Mettaton news bombs.** Each news item swaps to its bomb picture by bare number, and those
+  numbers were matched one slot off: the glass of water turned into a tiny glass shard (so it
+  seemed to vanish), the script, present and video game showed each other's bombs, and the big
+  bomb in front of the exit showed as the script bomb. Corrected (1767 to 1775).
+- **Hotland colour tile puzzle.** Frisk looks up the tile under them by bare object number, and the
+  purple and green tile numbers had been swapped, so green tiles slid you along (off the edge of
+  the puzzle, in one case) and purple tiles just stopped you with the "yeah" sound. Corrected in
+  obj_tileguy; the other five colours were already right.
+- **Food sounds.** The second sound some foods play (Glamburger, Sea Tea, Dog Salad, Hot Dog...?,
+  Hot Cat) is a bare sound number that is used nowhere else, and those had been matched to
+  unrelated sounds. The Glamburger's pointed at abc_123_a, a spoken anti-datamining message whose
+  project entry says .mp3 while the file that ships is .ogg, so it failed to load and showed an
+  error. They now play snd_sparkle1, snd_speedup, snd_dogsalad, snd_dogresidue and snd_catsalad,
+  and the build falls back to whichever audio file actually exists.
+- **Mettaton EX premiere.** The two stage lights that lower before his new body appears were
+  drawn in the middle of the screen until they switched on, because the unlit light's trimmed
+  picture had been placed in the middle of its frame; it now sits where the lamp is in the lit
+  picture. And the music table entry for mettaton_pretransform.ogg spans two lines, which the
+  anchor check missed, so the fog scene looped mus_smile instead of the pretransform drone.
+  Five other entries had the same kind of slip (sfx_a_swordappear, sfx_rainbowbeam_hold,
+  sfx_hypergoner_charge, sfx_hypergoner_laugh and sfx_woofenstein_loop); all 270 entries now
+  match their files.
+- **Sans's trombone.** The peek out from behind the fridge drew sprite 1352, which had been
+  matched to his bedroom door; it is spr_sans_trombone.
 - **Lost parallax trigger.** Frisk's end step tells the scrolling backgrounds to update, but the
   decompiler wrote the target as object 0, so no parallax background ever moved. Restored; the
   castle in the Waterfall rain walk (which was also missing its background layer) now drifts
@@ -231,7 +308,9 @@ Add these after `index.html` in the address bar (for example
   for those, frames of different sizes are aligned by best fit (bottom-aligned, centred).
 - The final credits show a short stand-in list instead of the backer names.
 - The decompiler never writes parentheses after a minus sign, so any other `a - (b + c)` in the
-  original now reads `a - b + c`. The depth formula was the visible case; others may exist.
+  original now reads `a - b + c`. Fixed where it showed: the depth formula, the hallway mirror,
+  Alphys running after you once Mettaton's quiz ends (she never stopped) and the script that turns
+  characters to face Frisk. Others may exist.
 - Toriel's overworld objects are not solid in the game data, so Frisk can walk through her
   in the Ruins. That matches the project as shipped.
 - Developer and debug rooms (`TESTROOM`, `room_spritecheck`, the old unused rooms) are left as
