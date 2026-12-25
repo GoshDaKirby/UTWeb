@@ -5753,8 +5753,8 @@
         "visible": true,
         "foreground": false,
         "bg": "bg_parlorstairs",
-        "x": 77,
-        "y": 45,
+        "x": 0,
+        "y": 0,
         "htiled": false,
         "vtiled": false,
         "hspeed": 0,
@@ -5779,8 +5779,8 @@
         "visible": true,
         "foreground": false,
         "bg": "bg_asgoreparlorstairs",
-        "x": 77,
-        "y": 45,
+        "x": 0,
+        "y": 0,
         "htiled": false,
         "vtiled": false,
         "hspeed": 0,
@@ -5881,6 +5881,178 @@
         "bg": "bg_waterfalltex",
         "x": 105,
         "y": -70,
+        "htiled": true,
+        "vtiled": false,
+        "hspeed": 0,
+        "vspeed": 0,
+        "stretch": false
+      }
+    ],
+    "room_castle_precastle": [
+      {
+        "visible": true,
+        "foreground": false,
+        "bg": "bg_lastruins_1",
+        "x": 0,
+        "y": 0,
+        "htiled": true,
+        "vtiled": false,
+        "hspeed": 0,
+        "vspeed": 0,
+        "stretch": false
+      },
+      {
+        "visible": true,
+        "foreground": false,
+        "bg": "bg_lastruins_2",
+        "x": 0,
+        "y": 0,
+        "htiled": true,
+        "vtiled": false,
+        "hspeed": 0,
+        "vspeed": 0,
+        "stretch": false
+      },
+      {
+        "visible": true,
+        "foreground": false,
+        "bg": "bg_lastruins_3",
+        "x": 0,
+        "y": 0,
+        "htiled": true,
+        "vtiled": false,
+        "hspeed": 0,
+        "vspeed": 0,
+        "stretch": false
+      },
+      {
+        "visible": true,
+        "foreground": false,
+        "bg": "bg_lastruins_4",
+        "x": 0,
+        "y": 0,
+        "htiled": true,
+        "vtiled": false,
+        "hspeed": 0,
+        "vspeed": 0,
+        "stretch": false
+      },
+      {
+        "visible": true,
+        "foreground": false,
+        "bg": "bg_lastruins_5",
+        "x": 0,
+        "y": 0,
+        "htiled": true,
+        "vtiled": false,
+        "hspeed": 0,
+        "vspeed": 0,
+        "stretch": false
+      },
+      {
+        "visible": true,
+        "foreground": false,
+        "bg": "bg_lastruins_6",
+        "x": 0,
+        "y": 0,
+        "htiled": true,
+        "vtiled": false,
+        "hspeed": 0,
+        "vspeed": 0,
+        "stretch": false
+      },
+      {
+        "visible": true,
+        "foreground": false,
+        "bg": "bg_lastruins_7",
+        "x": 0,
+        "y": 0,
+        "htiled": true,
+        "vtiled": false,
+        "hspeed": 0,
+        "vspeed": 0,
+        "stretch": false
+      }
+    ],
+    "room_lastruins_corridor": [
+      {
+        "visible": true,
+        "foreground": false,
+        "bg": "bg_lastruins_1",
+        "x": 0,
+        "y": 0,
+        "htiled": true,
+        "vtiled": false,
+        "hspeed": 0,
+        "vspeed": 0,
+        "stretch": false
+      },
+      {
+        "visible": true,
+        "foreground": false,
+        "bg": "bg_lastruins_2",
+        "x": 0,
+        "y": 0,
+        "htiled": true,
+        "vtiled": false,
+        "hspeed": 0,
+        "vspeed": 0,
+        "stretch": false
+      },
+      {
+        "visible": true,
+        "foreground": false,
+        "bg": "bg_lastruins_3",
+        "x": 0,
+        "y": 0,
+        "htiled": true,
+        "vtiled": false,
+        "hspeed": 0,
+        "vspeed": 0,
+        "stretch": false
+      },
+      {
+        "visible": true,
+        "foreground": false,
+        "bg": "bg_lastruins_4",
+        "x": 0,
+        "y": 0,
+        "htiled": true,
+        "vtiled": false,
+        "hspeed": 0,
+        "vspeed": 0,
+        "stretch": false
+      },
+      {
+        "visible": true,
+        "foreground": false,
+        "bg": "bg_lastruins_5",
+        "x": 0,
+        "y": 0,
+        "htiled": true,
+        "vtiled": false,
+        "hspeed": 0,
+        "vspeed": 0,
+        "stretch": false
+      },
+      {
+        "visible": true,
+        "foreground": false,
+        "bg": "bg_lastruins_6",
+        "x": 0,
+        "y": 0,
+        "htiled": true,
+        "vtiled": false,
+        "hspeed": 0,
+        "vspeed": 0,
+        "stretch": false
+      },
+      {
+        "visible": true,
+        "foreground": false,
+        "bg": "bg_lastruins_7",
+        "x": 0,
+        "y": 0,
         "htiled": true,
         "vtiled": false,
         "hspeed": 0,
@@ -7777,7 +7949,11 @@
     "2106": "spr_megadoor_yellow",
     "2107": "spr_megadoor_blue",
     "2108": "spr_megadoor_green",
-    "2109": "spr_megadoor_r"
+    "2109": "spr_megadoor_r",
+    "1896": "spr_railing_tint",
+    "1897": "spr_railingpiece1_tint",
+    "1898": "spr_railingpiece2_tint",
+    "1142": "spr_downstairs_grey"
   },
   "spriteIndexFixesNote": "Bare sprite numbers whose index map entry was a guess. Each index is set to the named sprite (the names swap places), so every use of that number agrees.",
   "frameOffsets": {
@@ -8005,14 +8181,7 @@
     }
   },
   "roomViewsNote": "View settings lost in export. In Undyne's speech the camera zooms and tilts on her (view 0) while view 1 keeps the text box at the bottom of the screen upright.",
-  "backgroundPads": {
-    "bg_paphouse_c": [
-      174,
-      18,
-      320,
-      240
-    ]
-  },
+  "backgroundPads": {},
   "spriteSizes": {
     "spr_papyrus_rt": [
       26,
@@ -8048,5 +8217,31 @@
     "obj_muscbulgen :: Other_0": "Draw_0",
     "obj_quickgen :: Other_0": "Draw_0",
     "obj_greenspeargen :: Other_0": "Draw_0"
+  },
+  "backgroundSizes": {
+    "bg_lastruins_2": [
+      320,
+      160
+    ],
+    "bg_lastruins_3": [
+      320,
+      160
+    ],
+    "bg_lastruins_4": [
+      320,
+      160
+    ],
+    "bg_lastruins_5": [
+      320,
+      160
+    ],
+    "bg_lastruins_6": [
+      320,
+      160
+    ],
+    "bg_lastruins_7": [
+      320,
+      160
+    ]
   }
 }

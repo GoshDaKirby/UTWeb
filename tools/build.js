@@ -428,6 +428,16 @@ const backgroundsData = maps.backgrounds.map((name, bi) => {
   const man = (extra.backgroundPads || {})[name];
   if (man) { b.offs = [[man[0], man[1]]]; b.w = man[2]; b.h = man[3]; bgPadLog.push(name + ' manual ' + man.join(',')); return b; }
   const full = bgFull.get(bi);
+  // The decompiler kept each trimmed background's trim offset in tilexoff/tileyoff (they are not real tile
+  // offsets for these non-tileset images), so where they are set that is the exact padding to restore.
+  const txo = num(tag(s, 'tilexoff')) || 0, tyo = num(tag(s, 'tileyoff')) || 0;
+  if ((txo || tyo) && tag(s, 'istileset') !== '-1') {
+    b.offs = [[txo, tyo]];
+    b.w = Math.max(b.w + txo, full ? full[0] : 0); b.h = Math.max(b.h + tyo, full ? full[1] : 0);
+    const ext = (extra.backgroundSizes || {})[name]; if (ext) { b.w = Math.max(b.w, ext[0]); b.h = Math.max(b.h, ext[1]); }
+    bgPadLog.push(name + ' trim offset ' + txo + ',' + tyo + ' -> ' + b.w + 'x' + b.h);
+    return b;
+  }
   if (full && (full[0] > b.w || full[1] > b.h)) {
     let png = null; try { png = decodePNG(fs.readFileSync(path.join(SRC, b.file))); } catch (e) {}
     let dx = 0, dy = 0;

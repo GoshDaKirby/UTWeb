@@ -247,6 +247,21 @@ Add these after `index.html` in the address bar (for example
   Five other entries had the same kind of slip (sfx_a_swordappear, sfx_rainbowbeam_hold,
   sfx_hypergoner_charge, sfx_hypergoner_laugh and sfx_woofenstein_loop); all 270 entries now
   match their files.
+- **Background trim offsets.** The decompiler kept each trimmed background's original trim offset
+  in its tilexoff and tileyoff fields, so the build now uses those exact numbers to pad trimmed
+  backgrounds instead of guessing. This fixed the parlor stairs in Toriel's and Asgore's houses
+  (they sat 11 pixels too high) and brought back the New Home skyline: those rooms' seven
+  parallax layers (bg_lastruins_1 to 7) had come out as one city layer and five copies of the
+  second, all piled in the top left corner. Papyrus's kitchen also moves by a pixel to its exact
+  spot.
+- **Asgore's house railings.** The railing pieces around the stairwell set their grey sprites by
+  bare number in the room's instance code, and those numbers had been matched to Chara's fall
+  sprite, Chara's head and the "PRESS Z" prompt (plus a stray black pixel). They are now
+  spr_railing_tint, spr_railingpiece1_tint and spr_railingpiece2_tint, so the padlocked chain is
+  tied to its post again.
+  The grey staircase in Asgore's basement had the same problem (sprite 1142, matched to a bullet
+  and drawn as a white blob in the corner); it is spr_downstairs_grey. These four are every
+  sprite number set in room instance code, and all now match.
 - **Outside the CORE.** The room in front of the CORE entrance starts its ambient loop by bare
   sound number (336), which had been matched to a door sound, so a short static burst repeated
   several times a second. It is mus_coretransition, the one music file the table never names.
