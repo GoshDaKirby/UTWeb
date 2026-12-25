@@ -7967,7 +7967,10 @@
     "1896": "spr_railing_tint",
     "1897": "spr_railingpiece1_tint",
     "1898": "spr_railingpiece2_tint",
-    "1142": "spr_downstairs_grey"
+    "1142": "spr_downstairs_grey",
+    "2265": "spr_f_maincharar",
+    "2266": "spr_f_maincharad",
+    "2267": "spr_f_maincharau"
   },
   "spriteIndexFixesNote": "Bare sprite numbers whose index map entry was a guess. Each index is set to the named sprite (the names swap places), so every use of that number agrees.",
   "frameOffsets": {

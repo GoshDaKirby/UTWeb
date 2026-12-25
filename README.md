@@ -266,6 +266,9 @@ Add these after `index.html` in the address bar (for example
   options, holding Esc), the page now tries to close its tab. Browsers only allow that for tabs a
   script opened, so usually the screen just goes dark and says to reload; reloading is the
   relaunch, and the game picks up from there (Flowey's sequence, for one).
+- **Flowey's fake save room.** The stand-in Frisk in the black room after Flowey takes over sets
+  three of its four walking sprites by bare number (2265, 2266, 2267), which had been matched to
+  pieces of a water effect. They are spr_f_maincharar, spr_f_maincharad and spr_f_maincharau.
 - **Asgore's house railings.** The railing pieces around the stairwell set their grey sprites by
   bare number in the room's instance code, and those numbers had been matched to Chara's fall
   sprite, Chara's head and the "PRESS Z" prompt (plus a stray black pixel). They are now
