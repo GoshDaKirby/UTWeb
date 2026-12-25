@@ -8192,6 +8192,11 @@
         "wport": 640,
         "hport": 180
       }
+    },
+    "room_undertale_end": {
+      "0": {
+        "obj": 1570
+      }
     }
   },
   "roomViewsNote": "View settings lost in export. In Undyne's speech the camera zooms and tilts on her (view 0) while view 1 keeps the text box at the bottom of the screen upright.",

@@ -258,6 +258,14 @@ Add these after `index.html` in the address bar (for example
   it showed (the patch that covers the flower bed, some dark squares and the archway). The layer
   is bg_firstroom, the one background sized exactly for that room (680 by 260): the grey room,
   the lit oval and the path to the archway.
+- **Sans's call after the credits.** The decompiler dropped every room's view follow object, and
+  the credits room is one of the few where no script puts it back. Without it the view drifted
+  89 pixels above the room, so the text box was drawn in one place and the text and Sans's face
+  in another. The credits room view follows obj_mainchara again (extra.json roomViews).
+- **Game closing.** When the game calls game_end (Flowey after he takes the souls, the Quit
+  options, holding Esc), the page now tries to close its tab. Browsers only allow that for tabs a
+  script opened, so usually the screen just goes dark and says to reload; reloading is the
+  relaunch, and the game picks up from there (Flowey's sequence, for one).
 - **Asgore's house railings.** The railing pieces around the stairwell set their grey sprites by
   bare number in the room's instance code, and those numbers had been matched to Chara's fall
   sprite, Chara's head and the "PRESS Z" prompt (plus a stray black pixel). They are now

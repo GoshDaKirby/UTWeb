@@ -30,10 +30,17 @@
       else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
     } catch (e) { /* ignore */ }
   };
+  // game_end(): the real game's window closes (Flowey relies on this after he takes the souls, and the next launch
+  // picks up where he left off). Browsers only let a page close a tab that a script opened, so try that first and
+  // otherwise leave a dead black screen: the player has to reload the page themselves, like relaunching the game.
   UT.gameEnded = function () {
     UT.running = false;
     if (UT.audio) UT.audio.stopAll();
-    const ov = $('ended'); if (ov) ov.style.display = 'flex';
+    try { window.open('', '_self'); window.close(); } catch (e) {}
+    setTimeout(() => {
+      const cv = document.querySelector('canvas'); if (cv) cv.style.visibility = 'hidden';
+      const ov = $('ended'); if (ov) ov.style.display = 'flex';
+    }, 250);
   };
   UT.onError = function (msg) {
     const box = $('errors'); if (!box) return;
