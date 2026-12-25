@@ -247,6 +247,9 @@ Add these after `index.html` in the address bar (for example
   Five other entries had the same kind of slip (sfx_a_swordappear, sfx_rainbowbeam_hold,
   sfx_hypergoner_charge, sfx_hypergoner_laugh and sfx_woofenstein_loop); all 270 entries now
   match their files.
+- **Outside the CORE.** The room in front of the CORE entrance starts its ambient loop by bare
+  sound number (336), which had been matched to a door sound, so a short static burst repeated
+  several times a second. It is mus_coretransition, the one music file the table never names.
 - **Sans's trombone.** The peek out from behind the fridge drew sprite 1352, which had been
   matched to his bedroom door; it is spr_sans_trombone.
 - **Lost parallax trigger.** Frisk's end step tells the scrolling backgrounds to update, but the

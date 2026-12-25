@@ -7984,7 +7984,8 @@
     "174": "mus_sfx_hypergoner_charge",
     "175": "mus_sfx_hypergoner_laugh",
     "298": "mus_mettaton_pretransform",
-    "382": "mus_woofenstein_loop"
+    "382": "mus_woofenstein_loop",
+    "336": "mus_coretransition"
   },
   "soundIndexFixesNote": "Sound numbers the index table had guessed. Taken from scr_getmusindex, which pairs every music file path with its sound number.",
   "roomViews": {
