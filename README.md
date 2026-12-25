@@ -254,6 +254,10 @@ Add these after `index.html` in the address bar (for example
   parallax layers (bg_lastruins_1 to 7) had come out as one city layer and five copies of the
   second, all piled in the top left corner. Papyrus's kitchen also moves by a pixel to its exact
   spot.
+- **The room before the barrier.** Its background layer was lost, so only the few tiles laid over
+  it showed (the patch that covers the flower bed, some dark squares and the archway). The layer
+  is bg_firstroom, the one background sized exactly for that room (680 by 260): the grey room,
+  the lit oval and the path to the archway.
 - **Asgore's house railings.** The railing pieces around the stairwell set their grey sprites by
   bare number in the room's instance code, and those numbers had been matched to Chara's fall
   sprite, Chara's head and the "PRESS Z" prompt (plus a stray black pixel). They are now

@@ -6059,6 +6059,20 @@
         "vspeed": 0,
         "stretch": false
       }
+    ],
+    "room_castle_prebarrier": [
+      {
+        "visible": true,
+        "foreground": false,
+        "bg": "bg_firstroom",
+        "x": 0,
+        "y": 0,
+        "htiled": false,
+        "vtiled": false,
+        "hspeed": 0,
+        "vspeed": 0,
+        "stretch": false
+      }
     ]
   },
   "roomBackgroundNotes": "The decompiler dropped room background layers (or repeated the second layer's name). These are restored by matching unused background images to rooms by size and wall layout. The stairwell layer in both houses was exported as tiled and scrolling (vspeed 1); it is placed once, filling the stairwell opening.",
