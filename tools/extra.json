@@ -7970,7 +7970,17 @@
     "1142": "spr_downstairs_grey",
     "2265": "spr_f_maincharar",
     "2266": "spr_f_maincharad",
-    "2267": "spr_f_maincharau"
+    "2267": "spr_f_maincharau",
+    "2190": "spr_bgpipe",
+    "2191": "spr_floweyarm",
+    "2192": "spr_sidestalk",
+    "2238": "spr_mouthball",
+    "2240": "spr_floweynuke_explosion",
+    "2241": "spr_floweynuke",
+    "2245": "spr_mouthbeam",
+    "2249": "spr_floweyx_flame",
+    "2255": "spr_venus_placeholder",
+    "2274": "spr_pipepart"
   },
   "spriteIndexFixesNote": "Bare sprite numbers whose index map entry was a guess. Each index is set to the named sprite (the names swap places), so every use of that number agrees.",
   "frameOffsets": {

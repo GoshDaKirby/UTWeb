@@ -211,6 +211,10 @@ const roomsData = maps.rooms.map((name, ri) => {
     const a = attrs(bm[1]);
     r.backgrounds.push({ visible: num(a.visible) !== 0, foreground: num(a.foreground) !== 0, bg: idx.backgrounds.has(a.name) ? idx.backgrounds.get(a.name) : -1, x: num(a.x), y: num(a.y), htiled: num(a.htiled) !== 0, vtiled: num(a.vtiled) !== 0, hspeed: num(a.hspeed), vspeed: num(a.vspeed), stretch: num(a.stretch) !== 0 });
   }
+  // Rooms whose views were all lost (views enabled, none visible): the screen-sized ones get view 0 back as the whole
+  // room, so code that pans or shakes the camera through view_xview / view_yview works (Flowey's entrance, shakes).
+  if (r.views_enabled && !r.views.some(v => v.visible) && ((r.w === 640 && r.h === 480) || (r.w === 320 && r.h === 240)) && r.views[0])
+    Object.assign(r.views[0], { visible: true, obj: -4, xview: 0, yview: 0, wview: r.w, hview: r.h, xport: 0, yport: 0, wport: 640, hport: 480 });
   if (extra.roomViews && extra.roomViews[name]) {
     for (const [vi, vv] of Object.entries(extra.roomViews[name])) r.views[+vi] = { ...r.views[+vi], ...vv };
   }

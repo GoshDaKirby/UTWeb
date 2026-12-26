@@ -334,14 +334,10 @@
   F.sprite_get_name = (s, o, spr) => { const i = UT.spriteInfo(N(spr)); return i ? i.name : '<undefined>'; };
   F.sprite_delete = (s, o, spr) => { spr = N(spr); if (spr >= 100000) G.dynSprites.delete(spr); return 0; };
   F.sprite_collision_mask = () => 0;
-  F.sprite_replace = (s, o, spr, fname) => {
-    // Flowey loads "external/<name>.png"; the same art is already part of the project's sprites.
-    const base = String(fname).replace(/^.*\//, '').replace(/\.(png|gif)$/i, '');
-    const src = UT.D.sprites.findIndex(x => x.name === base);
-    spr = N(spr);
-    if (src >= 0 && src !== spr) { UT.D.sprites[spr] = UT.D.sprites[src]; G.spriteImgs[spr] = G.spriteImgs[src]; }
-    return 0;
-  };
+  // Flowey's fight calls sprite_replace with files from an "external" folder that the shipped game does not have,
+  // so in the real game every call fails and the built-in sprites stay. (The calls do confirm which sprite sits at
+  // each number; the build uses them as anchors.)
+  F.sprite_replace = () => 0;
   F.sprite_create_from_surface = (s, o, surf, x, y, w, h, rb, sm, xo, yo) => {
     x = Math.round(N(x)); y = Math.round(N(y)); w = Math.max(1, Math.round(N(w))); h = Math.max(1, Math.round(N(h)));
     const c = document.createElement('canvas'); c.width = w; c.height = h;
